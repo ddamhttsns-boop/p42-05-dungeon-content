@@ -1,0 +1,17 @@
+C:\Users\popo\Desktop\Task 13\bin\Debug\net10.0\Dungeon.exe
+C:\Users\popo\Desktop\Task 13\bin\Debug\net10.0\Dungeon.deps.json
+C:\Users\popo\Desktop\Task 13\bin\Debug\net10.0\Dungeon.runtimeconfig.json
+C:\Users\popo\Desktop\Task 13\bin\Debug\net10.0\Dungeon.runtimeconfig.dev.json
+C:\Users\popo\Desktop\Task 13\bin\Debug\net10.0\Dungeon.dll
+C:\Users\popo\Desktop\Task 13\bin\Debug\net10.0\Dungeon.pdb
+C:\Users\popo\Desktop\Task 13\obj\Debug\net10.0\Dungeon.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\popo\Desktop\Task 13\obj\Debug\net10.0\Dungeon.AssemblyInfoInputs.cache
+C:\Users\popo\Desktop\Task 13\obj\Debug\net10.0\Dungeon.AssemblyInfo.cs
+C:\Users\popo\Desktop\Task 13\obj\Debug\net10.0\Dungeon.csproj.CoreCompileInputs.cache
+C:\Users\popo\Desktop\Task 13\obj\Debug\net10.0\Dungeon.sourcelink.json
+C:\Users\popo\Desktop\Task 13\obj\Debug\net10.0\Dungeon.dll
+C:\Users\popo\Desktop\Task 13\obj\Debug\net10.0\refint\Dungeon.dll
+C:\Users\popo\Desktop\Task 13\obj\Debug\net10.0\Dungeon.pdb
+C:\Users\popo\Desktop\Task 13\obj\Debug\net10.0\Dungeon.genruntimeconfig.cache
+C:\Users\popo\Desktop\Task 13\obj\Debug\net10.0\ref\Dungeon.dll
+C:\Users\popo\Desktop\Task 13\obj\Debug\net10.0\Dungeon.csproj.Up2Date

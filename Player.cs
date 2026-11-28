@@ -1,60 +1,37 @@
-// Игрок: где стоит, сколько у него здоровья и золота, что в руках и в сумке.
-
 public class Player
 {
-    public const int MaxHealth = 20;            // здоровье в начале игры и его максимум
-    public const int BaseAttack = 3;            // атака без оружия
-
-    public int X { get; private set; }
-    public int Y { get; private set; }
-    public int Health { get; private set; }
+    public int X { get; set; }
+    public int Y { get; set; }
+    
+    public int Health { get; private set; } = 20;
+    public const int MaxHealth = 20;
+    
+    public int Attack => 3 + (Weapon != null ? Weapon.Power : 0);
+    
     public int Gold { get; private set; }
-    public Item Weapon { get; private set; }    // оружие в руках; null — оружия нет
-    public Inventory Bag { get; }               // сумка с предметами
+    
+    public Inventory Bag { get; } = new Inventory();
+    public Item Weapon { get; private set; }
+    
+    public bool IsAlive => Health > 0;
+
+    public int Kills { get; private set; }
 
     public Player(int x, int y)
     {
         X = x;
         Y = y;
         Health = MaxHealth;
-        Bag = new Inventory();
     }
 
-    // Игрок жив, пока у него осталось здоровье.
-    public bool IsAlive => Health > 0;
-
-    // Атака игрока: своя атака плюс сила оружия в руках.
-    public int Attack
+    public void TakeDamage(int damage)
     {
-        get
-        {
-            if (Weapon == null)
-                return BaseAttack;
-            return BaseAttack + Weapon.Power;
-        }
+        Health = Math.Max(0, Health - damage);
     }
 
-    // Ставит игрока на клетку (x, y). Стены здесь не проверяются.
-    public void MoveTo(int x, int y)
-    {
-        X = x;
-        Y = y;
-    }
-
-    // Игрок получает урон. Здоровье не опускается ниже 0.
-    public void TakeDamage(int amount)
-    {
-        Health -= amount;
-        if (Health < 0)
-            Health = 0;
-    }
-
-    // Игрок лечится. Здоровье не поднимается выше MaxHealth.
     public void Heal(int amount)
     {
-        Health += amount;
-        if (Health > MaxHealth)
-            Health = MaxHealth;
+        Health = Math.Min(MaxHealth, Health + amount);
     }
 
     public void AddGold(int amount)
@@ -62,18 +39,34 @@ public class Player
         Gold += amount;
     }
 
-    // Игрок платит amount золота. Если золота не хватает — возвращает false и ничего не списывает.
     public bool SpendGold(int amount)
     {
-        if (amount > Gold)
-            return false;
-        Gold -= amount;
-        return true;
+        if (Gold >= amount)
+        {
+            Gold -= amount;
+            return true;
+        }
+        return false;
     }
 
-    // Берёт оружие в руки.
+    public void MoveTo(int x, int y)
+    {
+        X = x;
+        Y = y;
+    }
+
     public void Equip(Item weapon)
     {
         Weapon = weapon;
+    }
+
+    public void EquipWeapon(Item weapon)
+    {
+        Weapon = weapon;
+    }
+
+    public void AddKill()
+    {
+        Kills++;
     }
 }

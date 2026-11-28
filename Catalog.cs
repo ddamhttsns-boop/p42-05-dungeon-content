@@ -1,12 +1,13 @@
-// Справочник: какие в игре бывают предметы и монстры и какие у них числа.
-
 public static class Catalog
 {
-    // ----- Предметы: название, вид, сила, цена -----
-
     public static Item SmallPotion()
     {
         return new Item("Малое зелье", Item.Potion, 8, 5);
+    }
+
+    public static Item BigPotion()
+    {
+        return new Item("Большое зелье", Item.Potion, 15, 9);
     }
 
     public static Item Sword()
@@ -18,8 +19,6 @@ public static class Catalog
     {
         return new Item("Ключ", Item.Key, 0, 0);
     }
-
-    // ----- Монстры: название, символ на карте, здоровье, атака, броня, награда, клетка (x, y) -----
 
     public static Monster Rat(int x, int y)
     {
@@ -34,5 +33,10 @@ public static class Catalog
     public static Monster Skeleton(int x, int y)
     {
         return new Monster("Скелет", 's', 12, 4, 2, 10, x, y);
+    }
+
+    public static Monster Troll(int x, int y)
+    {
+        return new Monster("Тролль", 'T', 18, 5, 1, 12, x, y);
     }
 }

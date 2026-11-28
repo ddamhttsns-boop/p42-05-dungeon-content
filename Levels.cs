@@ -1,10 +1,5 @@
-// Данные уровня: карта, где стоит игрок, где монстры, где лежат предметы, что продаёт торговец.
-// Как всё должно быть расставлено — смотрите рисунок карты в README.
-
 public static class Levels
 {
-    // Карта: # стена, . пол, $ торговец, > выход.
-    // Строка номер y сверху вниз, символ номер x слева направо (счёт с 0).
     public static readonly string[] MapRows =
     {
         "##########",   // y = 0
@@ -12,14 +7,13 @@ public static class Levels
         "#..#.##.##",   // y = 2
         "#.....#..#",   // y = 3
         "#.##.##.##",   // y = 4
-        "#.#..#...#",   // y = 5
+        "#.#.T#...#",   // y = 5  (Тролль на позиции 4, 5)
         "#.#.##.#.#",   // y = 6
         "#...#..#.#",   // y = 7
         "#.#...$#>#",   // y = 8
         "##########",   // y = 9
     };
 
-    // Клетка, на которой игрок начинает игру.
     public const int StartX = 1;
     public const int StartY = 1;
 
@@ -30,6 +24,7 @@ public static class Levels
             Catalog.Rat(3, 3),
             Catalog.Goblin(6, 1),
             Catalog.Skeleton(8, 7),
+            Catalog.Troll(4, 5),
         };
     }
 
@@ -43,13 +38,13 @@ public static class Levels
         };
     }
 
-    // Товары торговца по порядку: товар номер 1, товар номер 2...
     public static Item[] CreateGoods()
     {
         return new Item[]
         {
             Catalog.SmallPotion(),
             Catalog.Sword(),
+            Catalog.BigPotion(),
         };
     }
 }
